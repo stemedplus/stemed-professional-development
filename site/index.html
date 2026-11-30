@@ -17,9 +17,10 @@
   header .wrap { padding-top: 26px; padding-bottom: 20px; }
   h1 { font-size: 1.7rem; margin: 0 0 6px; letter-spacing: -0.01em; }
   header p { margin: 0; color: var(--muted); max-width: 72ch; }
-  .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
-  .btn.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
+  .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .links .act { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 12px; border-radius: 6px; background: #eef1ee; border: 1px solid #cdd6cd; color: var(--ink); font-size: .88rem; font-weight: 600; text-decoration: none; }
+  .links .act:hover { background: #e2e8e2; border-color: #9fb09f; }
+  .links .act:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   a { color: var(--accent); }
   .soon { background: var(--soft); border-bottom: 1px solid var(--softline); }
   .soon .wrap { padding-top: 18px; padding-bottom: 18px; }
@@ -85,8 +86,6 @@
   .join-bottom { margin: 0 0 16px; }
 </style>
 <style>
-  .quick { margin: 12px 0 0; font-size: .93rem; color: var(--muted); }
-  .quick a { color: var(--accent); font-weight: 600; }
   .scope { margin: 10px 0 0; font-size: .93rem; }
   .scope summary { cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
   .scope summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -123,7 +122,12 @@
         <button type="button" class="role" data-aud="Graduate students and postdocs">Graduate students and postdocs</button>
       </div>
     </div>
-    <p class="quick">Stay up to date: <a href="#calendar">deadline calendar</a> · <a href="feeds/new.xml">new listings (RSS)</a></p>
+    <div class="links">
+      <a class="act" href="#open-now" id="openbtn">Open for applications</a>
+      <a class="act" href="#calendar">Deadline calendar</a>
+      <a class="act" href="feeds/new.xml">New listings (RSS)</a>
+      <a class="act" id="suggest" href="#add">Suggest a program</a>
+    </div>
     <details class="scope" id="scope">
       <summary>What is listed, and what isn’t</summary>
       <p><strong>What is listed:</strong> national programs for K-12 teachers; for informal educators (museums, zoos, aquariums, parks, nature centers, libraries, after-school, and outreach); for college and university faculty and instructors, including lecturers, adjuncts, and two-year college faculty; and for graduate students and postdocs preparing to teach. Each is run by a national society or association, a US federal agency, a national program with federal agency funds, the Smithsonian, or a national private foundation or nonprofit, and is open to people from many schools or institutions.</p>
@@ -439,6 +443,7 @@
     el('more').addEventListener('click', function () { state.shown += PAGE; render(); });
     el('share').addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(location.href); el('share').textContent = 'Link copied'; });
     render();
+    el('openbtn').addEventListener('click', function () { el('open').checked = true; changed(); });
     if (location.hash === '#add') el('add').scrollIntoView();
   }
 
