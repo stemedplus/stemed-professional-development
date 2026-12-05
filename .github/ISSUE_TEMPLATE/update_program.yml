@@ -3,6 +3,10 @@ description: A new deadline or session, a cost, a link, or another detail that i
 title: "Update: "
 labels: ["update program"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Once a maintainer makes the change, it shows on the board within 24 hours (the board updates once a day).
   - type: input
     id: listing
     attributes: {label: "Which program?", description: "Program name, or the file in programs/ if you know it."}

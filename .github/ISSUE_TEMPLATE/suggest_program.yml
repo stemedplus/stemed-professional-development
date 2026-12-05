@@ -13,6 +13,7 @@ body:
         to people from many schools or institutions. **State, regional, and district programs are not listed**, and
         neither are programs a single campus runs for its own people, university courses, or company programs. If we
         are not sure a program meets this rule, we leave it out. A maintainer checks the provider's pages before listing it.
+        Once a maintainer adds it, it shows on the board within 24 hours (the board updates once a day).
   - type: input
     id: name
     attributes: {label: "Program name", placeholder: "e.g. NOAA Teacher at Sea, or MAA Project NExT"}
